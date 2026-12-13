@@ -52,8 +52,9 @@ Admins can create more in Admin → Offers Manager.
 - `js/data-content.js` — branches, news, reviews, FAQ, gallery, combos, chefs
 - `js/app.js` — router (33 views), cart/checkout, booking, accounts,
   loyalty, gift cards, admin panel, i18n/theme/currency toggles
-- `assets/` — logo (light/dark), favicon, hero + 12 category food
-  illustrations (SVG); `assets/masters/` keeps master copies
+- `assets/` — optimised hero + 12 category food photos (JPG) and favicon;
+  `assets/masters/` keeps the full-size master images. The logo is a
+  typographic wordmark in `index.html` / `css/style.css` (`.wordmark`)
 - `sitemap.xml`, `robots.txt`, `manifest.webmanifest` — SEO/PWA basics
 - `screenshots/` — screenshot-proof captures from the build
 
