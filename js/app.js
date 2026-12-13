@@ -148,9 +148,21 @@ function renderChrome(){
   $('#currencyToggle').textContent=prefs.currency==='BDT'?'$':'৳';
   $('#themeToggle').textContent=prefs.theme==='dark'?'☀️':'🌙';
   const path=location.hash||'#/';
-  $('#mainNav').innerHTML=NAV.map(([href,k])=>
-    `<a href="${href}" class="${path===href||(href!=='#/'&&path.startsWith(href))?'active':''}">${t(k)}</a>`).join('');
   const u=currentUser();
+  $('#mainNav').innerHTML=NAV.map(([href,k])=>
+    `<a href="${href}" class="${path===href||(href!=='#/'&&path.startsWith(href))?'active':''}">${t(k)}</a>`).join('')
+    +`<div class="drawer-tools">
+      <a class="drawer-auth" href="${u?(u.role==='admin'?'#/admin':'#/account'):'#/login'}">👤 ${u?esc(u.name):t('login')}</a>
+      <div class="drawer-toggles">
+        <button type="button" data-toggle="lang">🌐 ${bn()?'English':'বাংলা'}</button>
+        <button type="button" data-toggle="currency">💱 ${prefs.currency==='BDT'?'USD $':'BDT ৳'}</button>
+        <button type="button" data-toggle="theme">${prefs.theme==='dark'?'☀️ '+L('Light','হালকা'):'🌙 '+L('Dark','গাঢ়')}</button>
+      </div>
+    </div>`;
+  $$('#mainNav [data-toggle]').forEach(b=>b.addEventListener('click',()=>{
+    const target={lang:'#langToggle',currency:'#currencyToggle',theme:'#themeToggle'}[b.dataset.toggle];
+    if(target&&$(target))$(target).click();
+  }));
   $('#authArea').innerHTML=u
     ?`<a class="icon-btn" href="${u.role==='admin'?'#/admin':'#/account'}" title="${esc(u.name)}">👤</a>`
     :`<a class="btn small" href="#/login">${t('login')}</a>`;
@@ -348,6 +360,7 @@ function viewMenu(params){
       <div class="field"><label>${t('maxSpicy')}</label><select class="input" id="fSpicy">
         ${[3,2,1,0].map(v=>`<option value="${v}" ${menuState.maxSpicy===v?'selected':''}>${'🌶'.repeat(v)||L('No spice','ঝাল নয়')}</option>`).join('')}</select></div>
     </div>
+    <button class="chip filter-toggle" id="fToggle" type="button" aria-expanded="false">⚙ ${t('filters')} ▾</button>
     <div class="chips" id="catChips">
       <button class="chip ${menuState.cat==='all'?'on':''}" data-cat="all" type="button">🍽️ ${t('all')}</button>
       ${MENU_CATEGORIES.map(c=>`<button class="chip ${menuState.cat===c.id?'on':''}" data-cat="${c.id}" type="button">${c.icon} ${esc(catName(c))}</button>`).join('')}
@@ -370,6 +383,10 @@ function renderMenuGrid(){
 }
 function afterMenu(){
   renderMenuGrid();
+  const ft=$('#fToggle');if(ft)ft.addEventListener('click',()=>{
+    const box=ft.closest('.filters'),open=box.classList.toggle('expanded');
+    ft.setAttribute('aria-expanded',open);
+    ft.textContent=(open?'⚙ '+t('filters')+' ▴':'⚙ '+t('filters')+' ▾');});
   const on=(id,ev,fn)=>{const el=$(id);if(el)el.addEventListener(ev,fn);};
   on('#fQ','input',e=>{menuState.q=e.target.value;renderMenuGrid();});
   on('#fSort','change',e=>{menuState.sort=e.target.value;renderMenuGrid();});
@@ -403,7 +420,7 @@ function viewDish(id){const d=dishById(id);if(!d)return view404();
         ${d.offer?`<span class="label" style="color:var(--accent)">-${d.offer}% ${t('off')}</span>`:''}
       </div>
       <div class="price" style="font-size:2.2rem;margin:1rem 0">${d.offer?`<span class="old">${money(d.price)}</span>`:''}${money(finalPrice(d))}</div>
-      <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+      <div class="dish-actions" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
         <span class="qty"><button id="dqMinus" type="button" aria-label="Less">−</button>
         <strong id="dqVal">1</strong><button id="dqPlus" type="button" aria-label="More">+</button></span>
         <button class="btn" id="dishAdd" type="button">🛒 ${t('add')}</button>
