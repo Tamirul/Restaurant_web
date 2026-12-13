@@ -1,17 +1,17 @@
 # ROADMAP — Restaurant Website (built from the user's 50 answers)
 
 Prepared: 13 December 2026. Status: AWAITING USER APPROVAL. After approval,
-Muse builds autonomously session after session, parallel where possible,
+I builds autonomously session after session, parallel where possible,
 without small questions. Stop only for genuine blockers / irreversible
 choices / missing credentials only the user has.
 
-## 1. Identity (Muse-invented, per Q5/Q10/Q41)
+## 1. Identity (my choice, per Q5/Q10/Q41)
 - Name: **Saffron & Smoke** — Multi-Cuisine Restaurant, Dhaka, Bangladesh
   (address city user-provided for this website, Q27).
 - Tagline: "Every cuisine. Every hour." (24 hours open, Q28)
-- Logo: Muse designs it — flame + saffron petal mark, wordmark, favicon,
+- Logo: I designed it — flame + saffron petal mark, wordmark, favicon,
   light/dark variants, masters kept full-size.
-- Colours (Muse chooses, Q10): warm cream background, deep charcoal text,
+- Colours (my choice, Q10): warm cream background, deep charcoal text,
   saffron-orange primary, chili-red accent, herb-green success/labels.
   Dark theme: charcoal-brown background, same accents brightened.
 - Style: modern clean (Q9), desktop-first (Q40) but fully responsive,
@@ -19,7 +19,7 @@ choices / missing credentials only the user has.
 
 ## 2. Target numbers (exact — verify against these)
 - Menu items: **150+** (target 156 = 12 categories × 13 items) (Q13)
-- Menu categories: **12** (Muse decides, Q14): Starters, Soups,
+- Menu categories: **12** (I decided, Q14): Starters, Soups,
   Bengali Classics, Biryani & Rice, Chinese, Thai, Indian & Tandoor,
   Fast Food, Pizza & Pasta, Seafood, Desserts, Drinks & Shakes
 - Pages/views: **33 total**
@@ -83,14 +83,14 @@ never sit behind a login wall.
   (IDs added when the user provides them; no fake numbers).
 
 ## 5. Content & assets (Q15/Q41/Q42)
-- Muse writes all content (Q42) in English + Bengali.
+- I write all content (Q42) in English + Bengali.
 - Food images: mix of AI-generated + stock (Q15). Every image visually
   checked; reject wrong dish/style/text artefacts; masters archived
   full-size, optimised copies for the site. 156 dishes need imagery —
   category-hero AI images + per-dish images in batches within tool
   limits, parallel sessions, isolated folders, exact disk counts.
   429 rate limit = stop generation that attempt, do code/content work.
-- Logo + favicon designed by Muse; brand colours/type locked in a
+- Logo + favicon designed by I; brand colours/type locked in a
   style guide section of the codebase.
 
 ## 6. Build waves (autonomous after approval)
